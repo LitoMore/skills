@@ -1,11 +1,11 @@
 ---
 name: review-pr-contributor
-description: Help a GitHub maintainer assess a PR author's recent submission patterns, the evidence behind a change, and their responses to review when investigating possible bulk, automated, or low-effort contributions.
+description: Help GitHub maintainers review an issue or PR author's submission patterns, likely motives, and follow-through when investigating bulk outreach, automation, or low-effort contributions.
 ---
 
-# Review a PR contributor
+# Review an issue or PR contributor
 
-Help the maintainer decide how to handle the contribution. Start from the supplied PR and resolve its author from GitHub. If given only a login, review the account's recent public PRs and identify which examples you examined. Ground conclusions about a specific project in a PR to that project.
+Help the maintainer decide how to handle the contribution. Resolve the author from the supplied issue or PR. For an issue, examine its request, discussion, and any linked work. For a PR, also examine the patch and its review. If given only a login, review the account's recent public submissions and identify which examples you examined. Ground project-specific conclusions in contributions to that project.
 
 ## Check the submission history
 
@@ -18,16 +18,22 @@ gh api -X GET search/issues -f q="$query" -F per_page=1 \
 ```
 
 - **1–50 matches.** Fetch the same query in one page with `per_page=50`, `sort=created`, and `order=desc`. Present a newest-first table with UTC opening time (including minutes), linked `owner/repo#number`, title, and state. Use the search rows directly. For a burst, give the number of openings, elapsed time, and repositories involved. Opening times measure submission cadence. The work could have been prepared earlier.
-- **More than 50.** Give the search count, window, and query link. Skip the chronology and per-PR lookups for the history. Continue reviewing the target PR. If a cross-project comparison matters, fetch only a few matching examples and explain how you selected them. The cutoff limits data collection and has no bearing on the assessment.
+- **More than 50.** Give the search count, window, and query link. Skip the chronology and per-PR lookups for the history. Continue reviewing the target issue or PR. If a cross-project comparison matters, fetch only a few matching examples and explain how you selected them. The cutoff limits data collection and has no bearing on the assessment.
 - **Zero or partial results.** State what the search covered. If GitHub flags incomplete results, the rows disagree with the total, or access fails, identify the gap. Report any visible subset as such. A failed search leaves volume unknown. Continue with the target materials that are available.
 
 ## Compare the problems across projects
 
-If submissions span several projects, use a small sample to see what connects the work. Include issues the author opened using a separate `is:issue is:public author:${author} created:${start}..${end}` search. Give the selection method, the number of issues and PRs examined, and the number of repositories represented. Count an issue and its implementing PR as one piece of work when comparing topics.
+When the target is an issue or the author's submissions span several projects, search issues separately with `is:issue is:public author:${author} created:${start}..${end}`. For recurring outreach, narrow that search by a distinctive title or request and inspect examples from different repositories. Give the selection method, the number of issues and PRs examined, and the number of repositories represented. Count an issue and its implementing PR as one piece of work when comparing topics.
 
 Identify the problem in each example using the issue, diff, or project discussion. Look for a common thread across repositories, such as an accessibility barrier affecting several unrelated apps or a compatibility break in a shared dependency. If no thread is apparent, name the kinds of problems represented and limit that observation to the sample.
 
 Broad interests alone give little guidance on the target PR. What matters for review is whether the proposed work addresses a concrete need in each project. For example, if several reports propose adding the same option, link the project where a user requested it and any project where the existing command already provides it. Each example can have a clear local purpose even when the topics differ.
+
+## Assess the author's likely motive
+
+What outcome does the author appear to want from this issue or PR? Trace what they ask the maintainer to do, who would benefit, and what work it would create for the receiving project. Look for the author's own explanation in the submission, discussion, or the PR that introduced a recurring request. A workflow can establish how messages were sent. Submission counts establish their reach.
+
+For example, if many issues invite maintainers to add a README badge, follow the badge link and look up why the sender introduced it. If the author describes the badge as a way to bring projects' readers to a directory, identify referral traffic as a stated goal. A genuine listing can serve that goal and also give maintainers a chance to correct their entries. Likewise, if an author asks for a merge to earn profile credit, quote the request and scope that finding to the PR.
 
 ## Follow the linked issues
 
@@ -52,10 +58,10 @@ Read the description and diff alongside the linked issue or project guidance whe
 - **Does the PR deliver what it claims to close?** If the PR says it fixes an issue, compare the patch with the issue's concrete acceptance criteria. For example, the issue may require a command to work with both files and directories while the patch handles only files. Check whether the maintainer agreed to split the work before reporting a gap.
 - **Did the author engage with review?** Trace a concrete maintainer question to the author's answer and the next revision. For example, if asked how a fix handles empty input, check whether the reply explains that case or a later commit adds a relevant test. A generic assurance followed by an unchanged failing case is worth reporting. An unanswered question on a newly opened PR carries little weight.
 - **Is there a repeated pattern?** When comparing submissions, look for the same distinctive claim or patch in contexts where it fits one project and fails in another. Check the repository's PR template, coordinated migrations, backports, and maintainer requests where relevant. Cite examples on both sides of a comparison and label the sample size.
-- **What supports an inference about AI or intent?** Attribute disclosed tool use to its source and scope (finding issues, opening PRs, generating code, drafting descriptions, or posting replies). Polished prose, imperfect English, and fast replies cannot establish authorship. Assess project-specific effort through the reproduction, implementation choices, corrections, and follow-through. If the author explicitly asks for a merge to earn profile credit, quote the request in context and scope it to that PR. When the author's actions suggest a goal relevant to the PR, explain what supports that inference, what points to another explanation, and how confident you are. Assess the care taken on the target PR from its implementation, verification, and follow-through.
+- **What supports an inference about AI use?** Attribute disclosed tool use to its source and scope (finding issues, opening PRs, generating code, drafting descriptions, or posting replies). Polished prose, imperfect English, and fast replies cannot establish authorship. Assess project-specific effort through the reproduction, implementation choices, corrections, and follow-through.
 
 ## Give the maintainer a decision
 
-Lead with a recommendation for the target PR and the observation that most affects it. Include the activity count or table, the strongest supporting and contrary evidence, and any uncertainty that changes the recommendation. Keep account-wide observations scoped to the sample and judge the current patch on its merits.
+Lead with a recommendation for the target issue or PR. Alongside it, state the author's most likely motive for this contribution and how it affects the decision. Distinguish what the author said from what you infer. Explain how confident you are, cite the strongest evidence, and mention credible alternatives where they matter. If the evidence leaves the motive unclear, say so. Include the activity count or table and scope account-wide observations to the sample. Judge the value of the issue or patch to the receiving project on its merits.
 
-If the patch meets the project's expectations, say so even after a burst of submissions. If an important claim remains unresolved, draft one question the author can answer with a concrete example, test, or explanation. If the change duplicates existing work or conflicts with a documented project decision, link that evidence when recommending closure. Deliver the assessment to the requesting maintainer. Posting feedback or changing PR state requires a separate request.
+If the patch meets the project's expectations, say so even after a burst of submissions. If an important claim remains unresolved, draft one question the author can answer with a concrete example, test, or explanation. If the change duplicates existing work or conflicts with a documented project decision, link that evidence when recommending closure. Deliver the assessment to the requesting maintainer. Posting feedback or changing issue or PR state requires a separate request.

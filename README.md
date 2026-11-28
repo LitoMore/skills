@@ -4,7 +4,7 @@ My collection of reusable agent skills.
 
 ## Skills
 
-- [review-pr-contributor](skills/review-pr-contributor/SKILL.md) helps GitHub maintainers assess a pull request by reviewing the author's recent submissions, the evidence for the change, and how the author responded to feedback.
+- [review-pr-contributor](skills/review-pr-contributor/SKILL.md) helps GitHub maintainers decide how to handle an issue or pull request by examining what the author appears to want, what supports that assessment, and how the author has followed through on recent submissions.
 
 ## License
 
