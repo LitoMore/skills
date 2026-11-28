@@ -2,20 +2,9 @@
 
 My collection of reusable agent skills.
 
-## Adding a skill
+## Skills
 
-Create a directory under `skills/` using a lowercase, hyphen-separated name. For example, a skill named `review-notes` would start with `skills/review-notes/SKILL.md`:
-
-```markdown
----
-name: review-notes
-description: Review meeting notes when the user wants a summary of decisions and action items.
----
-
-Summarize the decisions, then list each action item with its owner and due date when available.
-```
-
-Keep any scripts, references, or assets the skill needs in its directory.
+- [review-pr-contributor](skills/review-pr-contributor/SKILL.md) helps GitHub maintainers assess a pull request by reviewing the author's recent submissions, the evidence for the change, and how the author responded to feedback.
 
 ## License
 
