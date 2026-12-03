@@ -9,6 +9,8 @@ Identify the change the message will describe. Use the diff or scope the user su
 
 Honor a format the user explicitly requests. Otherwise, check the project's contribution guidance for commit-message rules and read recent subjects with `git log -30 --no-merges --format=%s`. Use the written rules where they apply. If the history mixes styles, give more weight to recent commits for similar changes or the same component. Use `git log --no-merges --format=%s -- <path>` to narrow the sample when helpful. Treat release automation and bot updates as examples only when drafting a comparable commit.
 
-Match the language, capitalization, verb form, prefixes, and punctuation of the relevant subjects. For example, a history of `Add search` and `Fix keyboard navigation` suggests `Add dark mode`. A history of `feat(ui): add search` and `fix(ui): handle arrow keys` suggests `feat(ui): add dark mode` for the same UI feature. Use Conventional Commits when the request or project evidence supports them. If there is no discernible convention, use a concise, descriptive subject.
+Prefer subjects that tell the reader what changed. Use those as models for language, capitalization, verb form, prefixes, and punctuation. If even the most common subjects could describe almost any change, keep useful style conventions and supply the specifics from the diff or the user's description. For example, a history of `update code` can guide the use of lowercase, while a change that raises the retry limit to five warrants `raise retry limit to 5`.
+
+Use Conventional Commits when the request or project evidence supports them. If there is no discernible convention, use a concise, descriptive subject.
 
 When committing as part of the task, use the resulting message for that commit. When the user asks only for wording, return one copy-ready message by default. Include a body when the user asks for one or the project expects one.
