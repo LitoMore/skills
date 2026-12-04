@@ -6,6 +6,7 @@ My collection of reusable agent skills.
 
 - [git-commit-message](skills/git-commit-message/SKILL.md) helps agents follow the project's contribution guidelines and commit history whenever they write a commit message.
 - [git-gpg-signing](skills/git-gpg-signing/SKILL.md) helps agents recognize GPG commit-signing failures and use a macOS password dialog while manual commits keep the terminal prompt.
+- [record-live-notes](skills/record-live-notes/SKILL.md) records stream activities in LitoMore Live Notes when explicitly requested.
 - [review-pr-contributor](skills/review-pr-contributor/SKILL.md) helps GitHub maintainers decide how to handle an issue or pull request by examining what the author appears to want, what supports that assessment, and how the author has followed through on recent submissions.
 
 ## License
