@@ -13,6 +13,8 @@ Prefer subjects that tell the reader what changed. Use those as models for langu
 
 Use Conventional Commits when the request or project evidence supports them. If there is no discernible convention, use a concise, descriptive subject.
 
+Aim for a subject line of 50 characters or fewer. Prefer clarity over strict adherence to the limit. Move supporting details to the body when appropriate.
+
 Include a body when the user asks for one or the project expects one. Otherwise, add a body when a concise subject would leave out distinct changes or useful context, such as why the change was needed. Separate the subject and body with a blank line.
 
 - For several distinct changes, use a Markdown list. Start each item on its own line with a hyphen (`-`) and a space. Keep adjacent items together with no blank lines between them.
