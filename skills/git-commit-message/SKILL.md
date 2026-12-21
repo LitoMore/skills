@@ -18,6 +18,8 @@ Include a body when the user asks for one or the project expects one. Otherwise,
 - For several distinct changes, use a Markdown list. Start each item on its own line with a hyphen (`-`) and a space. Keep adjacent items together with no blank lines between them.
 - To expand on a single point in the subject, write the explanation as a plain paragraph.
 
+In both the subject and body, wrap code identifiers and other literal references in backticks. These include function and method names, variables, types, properties, file paths, commands, flags, configuration keys, environment variables, package and module names, skill names, and literal values. Leave general technical terms and product names unquoted in ordinary prose. For example, use React for the framework and `react` for the package.
+
 Let the viewer wrap text to fit its width. Insert line breaks only where the content calls for them, such as between paragraphs or list items.
 
 When committing as part of the task, use the resulting message for that commit. When the user asks only for wording, return one copy-ready message by default.
