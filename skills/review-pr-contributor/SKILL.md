@@ -21,11 +21,23 @@ For each type, give one line for submissions to the author's own repositories, w
 
 Use the external search (`-user:${author}`) for the history table, examples, and current state breakdown. Give counts and percentages of external issues that are open or closed. For external PRs, give counts and percentages for open, merged, and closed without merge. GitHub's `is:closed` count includes merged PRs, so subtract the `is:merged` count to get closed without merge. Use the external total of the same type as the denominator. If a denominator is zero, report the count alone.
 
-Use the external PR count to decide how much history to show.
+Use submission counts, cadence, and outcome rates to describe activity. Do not use them as criteria for judging effort, quality, or motive. The external PR count determines how much history to display.
 
 - **1–50 matches.** Fetch the external PR query in one page with `per_page=50`, `sort=created`, and `order=desc`. Present a newest-first table with UTC opening time (including minutes), linked `owner/repo#number`, title, and outcome. Use the search rows directly (`pull_request.merged_at` identifies a merge). For a burst, give the number of openings, elapsed time, and repositories involved. Opening times measure submission cadence. The work could have been prepared earlier.
-- **More than 50.** Give the search count, window, and query link. Skip the chronology and per-PR lookups for the history. Continue reviewing the target issue or PR. If a cross-project comparison matters, fetch only a few matching examples and explain how you selected them. The cutoff limits data collection and has no bearing on the assessment.
+- **More than 50.** Give the search count, window, and query link. Omit the full chronology. Continue reviewing the target and use a small sample for comparisons.
 - **Zero or partial results.** State what the search covered. If GitHub flags incomplete results, counts fail to reconcile, or access fails, identify the gap and give only the counts or shares the available data supports. A failed search leaves volume unknown. Continue with the target materials that are available.
+
+Before describing a recurring behavior, inspect examples at any activity level. Explain how you selected them, link the relevant discussions or diffs, and include counterexamples you found. For example, check whether the author adapted a similar fix to each project's affected versions and how they responded when a reviewer pointed out a mismatch. If only the target is available, limit the assessment to that interaction.
+
+## Trace why earlier PRs closed without a merge
+
+When the external history includes PRs closed without merge, select a small sample before reading the reasons. For example, take the most recently opened such PR from each of several repositories. Report how many you examined and how you chose them.
+
+Read the timeline and review threads to establish who closed each PR and why. Distinguish a maintainer declining the change from an author withdrawing it, a replacement PR, or automated cleanup. Link the explanation and mark the reason unknown when the record is silent.
+
+Check the stated concern against the record. If someone pointed to earlier work, compare the changes and look for evidence of when the author learned of the overlap. If a project requirement was at issue, check the guidance in effect at the time. For a dispute, link the exchange and distinguish what each participant did from how the maintainer interpreted it.
+
+Follow the author's response into later revisions or comparable PRs. For example, after acknowledging that the project required discussion before implementation, did the author seek agreement on the next proposal? Cite evidence of improvement as well as any recurrence after feedback.
 
 ## Compare comments across repositories
 
@@ -76,10 +88,16 @@ Read the description and diff alongside the linked issue or project guidance whe
 - **Is there a repeated pattern?** When comparing submissions, look for the same distinctive claim or patch in contexts where it fits one project and fails in another. Check the repository's PR template, coordinated migrations, backports, and maintainer requests where relevant. Cite examples on both sides of a comparison and label the sample size.
 - **What supports an inference about AI use?** Attribute disclosed tool use to its source and scope (finding issues, opening PRs, generating code, drafting descriptions, or posting replies). Polished prose, imperfect English, and fast replies cannot establish authorship. A tool credit on one PR applies to the work described there. Using a tool is compatible with understanding its output.
 
-## Give the maintainer a decision
+## Present the assessment to the maintainer
 
-Lead with a recommendation for the target issue, PR, or comment. Alongside it, state the author's most likely motive for this contribution and how it affects the decision. Distinguish what the author said from what you infer. Explain how confident you are, cite the strongest evidence, and mention credible alternatives where they matter. If the evidence leaves the motive unclear, say so. Include the activity count or table and scope account-wide observations to the sample. Judge the value of the issue or patch to the receiving project on its merits.
+Lead with an assessment of the contributor's behavior. Describe how they selected work, checked its relevance, and responded to feedback where the record allows. Include the activity count or table and scope conclusions to the sample. State the author's likely motive for this contribution, distinguish their own explanation from your inference, and cite the strongest evidence. Explain your confidence and mention credible alternatives where they matter. If the motive is unclear, say so.
+
+Assess the submission separately. Explain what the issue or patch contributes to this project, what the evidence verifies, and what work remains for maintainers. If an important claim remains unresolved, draft one question the author can answer with a concrete example, test, or explanation. If the change duplicates existing work or conflicts with a documented project decision, link that evidence.
+
+When a useful fix is part of a pattern of low-effort submissions, give both findings equal visibility. Explain the tradeoff for this project, including any review burden and the behavior acceptance might encourage. For example, a regression test may confirm the fix even though reviewers across several projects repeatedly had to identify which versions were actually affected.
+
+Leave the decision to the maintainer. Do not recommend accepting or rejecting a PR, even indirectly through phrases like “worth merging” or “consider merging.”
 
 When asked about the person's ability, describe what the account submitted, what the tests covered, and what the project accepted. Trace a consequential decision through the discussion and commits. For example, if a reviewer identified a failing case, check who explained the cause and whose commit fixed it. Cite the exchange and revision when describing how the account handled feedback. Even a correct reply may have been assisted. If the record leaves independent understanding unresolved, say so. The same uncertainty applies to a claim that the contributor failed to understand the work.
 
-If the patch meets the project's expectations, say so even after a burst of submissions. If an important claim remains unresolved, draft one question the author can answer with a concrete example, test, or explanation. If the change duplicates existing work or conflicts with a documented project decision, link that evidence when recommending closure. Deliver the assessment to the requesting maintainer. Posting feedback or changing issue or PR state requires a separate request.
+Deliver the assessment to the requesting maintainer. Posting feedback or changing issue or PR state requires a separate request.
