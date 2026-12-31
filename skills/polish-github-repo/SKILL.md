@@ -13,7 +13,9 @@ Inspect the repository layout, project guidance, README and existing assets firs
 
 ## README and community files
 
-Keep the purpose, quick start and most useful examples easy to find. For substantial writing, follow `write-readme` when available. Shorten a crowded README by moving development and contribution steps to `CONTRIBUTING.md` and release or maintainer procedures to `MAINTENANCE.md`, reusing existing equivalents. Preserve details, fix relative links and leave short links to the new destinations. End with `## License`, a blank line and the verified license name in plain text, without a link. Never guess a license.
+For substantial README writing, follow the local `write-readme` skill. If you can't find it locally, read and follow [its instructions on GitHub](https://raw.githubusercontent.com/LitoMore/skills/main/skills/write-readme/SKILL.md). If neither is available, continue with the guidance below.
+
+Keep the purpose, quick start and most useful examples easy to find. Shorten a crowded README by moving development and contribution steps to `CONTRIBUTING.md` and release or maintainer procedures to `MAINTENANCE.md`, reusing existing equivalents. Preserve details, fix relative links and leave short links to the new destinations. End with `## License`, a blank line and the verified license name in plain text, without a link. Never guess a license.
 
 Check the [GitHub community profile](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories) and any inherited defaults before adding files. Prepare useful missing guidance or issue and pull request templates based on real workflows. Treat maintenance notes as project documentation. Ask for missing policy decisions before adding a code of conduct, security reporting channel or support commitments.
 
