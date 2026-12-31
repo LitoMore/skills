@@ -5,7 +5,11 @@ description: Use when an agent is about to create a GPG-signed Git commit, when 
 
 # Sign Git commits from an agent
 
-For a requested commit, check whether the command or the repository enables signing (`-S` or `git config --bool --get commit.gpgSign`). This workflow applies to Git's OpenPGP format, the default when `git config --get gpg.format` is unset. Follow the repository's existing choice of signing key and program.
+Check whether the requested commit enables signing. Explicit flags (`-S`, `--gpg-sign`, or `--no-gpg-sign`) take precedence. Otherwise, run `git config --bool --get commit.gpgSign` in the repository to check the effective setting, including inherited global configuration.
+
+If the command disables signing or neither the command nor the configuration enables it, skip this workflow and run the original commit command without adding `-S`.
+
+For signed commits, use this workflow only when `git config --get gpg.format` returns `openpgp` or is unset. For other formats, run the original command unchanged. Use the user's existing signing key, program, and pinentry setup.
 
 When the selector below is configured, prefix the **original commit command** with `PINENTRY_USER_DATA=agent-gui`. For example:
 
@@ -13,15 +17,15 @@ When the selector below is configured, prefix the **original commit command** wi
 PINENTRY_USER_DATA=agent-gui git commit -m "Fix the parser"
 ```
 
-Any agent that can set an environment variable for its Git subprocess can use this convention. The value selects a prompt and contains no credential. Scope it to the agent's command so a developer typing `git commit` in their terminal keeps their usual prompt. If the machine already has working pinentry routing, use its convention.
+The value selects a prompt and contains no credential. Scope it to the agent's command so a developer typing `git commit` in their terminal keeps their usual prompt.
 
 ## Recognize and recover from a signing failure
 
 - A running commit may already be waiting for the user. If a desktop prompt is expected, tell the user to unlock the key there and wait on the original process. A cached passphrase can also let the commit finish without a prompt.
-- If the command exits, read GPG's diagnostic above Git's generic signing error. A missing pinentry or inaccessible TTY points to the prompt setup below. A missing secret key, unavailable smartcard, or inaccessible GPG agent socket needs its own fix. A desktop prompt requires access to the user's local GPG agent and graphical session.
+- If the command exits, read GPG's diagnostic above Git's generic signing error. For a missing pinentry or inaccessible TTY, check the user's pinentry configuration and whether the prompt is accessible from the current session. A missing secret key, unavailable smartcard, or inaccessible GPG agent socket needs its own fix. A desktop prompt requires access to the user's local GPG agent and graphical session.
 - Keep passphrase entry inside pinentry. Preserve signing and the staged changes on failure. After resolving the cause, check whether the intended commit already exists before retrying the same command. If the user cancels the prompt, stop the retry. Verify a completed commit with `git verify-commit <commit-id>`.
 
-## Set up terminal and graphical prompts on macOS
+## Optional setup for separate terminal and graphical prompts on macOS
 
 Use this setup when the user wants both interfaces. Inspect the current `pinentry-program` in `gpg-agent.conf` under `gpgconf --list-dirs homedir`. Preserve existing configuration and custom routing. If adopting this marker on a machine with an older selector, update the selector and its agent-side marker together.
 
