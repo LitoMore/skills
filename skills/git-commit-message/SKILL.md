@@ -24,4 +24,6 @@ In both the subject and body, wrap code identifiers and other literal references
 
 Let the viewer wrap text to fit its width. Insert line breaks only where the content calls for them, such as between paragraphs or list items.
 
+Never add agents as co-authors, including through automatically generated `Co-authored-by` trailers.
+
 When committing as part of the task, use the resulting message for that commit. When the user asks only for wording, return one copy-ready message by default.
