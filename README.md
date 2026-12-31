@@ -1,6 +1,6 @@
-# LitoMore Personal Skills
+# LitoMore Daily Skills
 
-My collection of reusable agent skills.
+A collection of reusable agent skills for my daily workflows.
 
 ## Skills
 
