@@ -1,4 +1,4 @@
-# ![LitoMore Daily Skills](.github/artwork/banner.png)
+# ![LitoMore Daily Skills](.github/artwork/banner.webp)
 
 A collection of reusable agent skills for my daily workflows.
 

@@ -2,7 +2,7 @@
 
 ## README banner
 
-![LitoMore Daily Skills with four slashes after LitoMore and a smiling stack of cards giving a thumbs-up](banner.png)
+![LitoMore Daily Skills with four slashes after LitoMore and a smiling stack of cards giving a thumbs-up](banner.webp)
 
 ## Social preview
 
@@ -35,4 +35,10 @@ The original social preview measures 1774 × 887 pixels. The banner starts at 21
 ```sh
 magick social-original.png -resize 1280x640 -colorspace Gray -strip -depth 8 social-preview.png
 magick banner-original.png -crop 2172x608+0+76 +repage -resize x400 -background white -gravity center -extent 1600x400 -colorspace Gray -strip -depth 8 banner.png
+```
+
+To rebuild the 1600 × 400 WebP banner for the README, run this command on the [PNG source](banner.png).
+
+```sh
+cwebp -q 90 -m 6 banner.png -o banner.webp
 ```
